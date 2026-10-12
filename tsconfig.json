@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "aws-lambda"
+    ]
+  },
+  "include": [
+    "src/**/*.ts",
+    "infra/**/*.ts",
+    "test/**/*.ts"
+  ]
+}

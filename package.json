@@ -1,0 +1,31 @@
+{
+  "name": "serverless-event-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/worker.test.ts test/stack.test.ts test/handler.test.ts",
+    "build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --outfile=dist/handler.js",
+    "synth": "npm run build && cdk synth --no-lookups",
+    "check": "npm run typecheck && npm run build && npm test && cdk synth --no-lookups --quiet"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1149.0",
+    "@aws-sdk/client-dynamodb": "3.1149.0",
+    "@aws-sdk/lib-dynamodb": "3.1149.0",
+    "aws-cdk-lib": "2.273.0",
+    "constructs": "10.8.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/aws-lambda": "8.10.164",
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "esbuild": "0.28.2",
+    "aws-cdk": "2.1145.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
