@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/worker.test.ts test/stack.test.ts test/handler.test.ts",
-    "build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --outfile=dist/handler.js",
+    "test": "tsx --test test/worker.test.ts test/stack.test.ts test/handler.test.ts test/demo.test.ts",
+    "build": "node scripts/build.mjs",
     "synth": "npm run build && cdk synth --no-lookups",
     "check": "npm run typecheck && npm run build && npm test && cdk synth --no-lookups --quiet"
   },

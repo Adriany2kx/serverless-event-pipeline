@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event pipeline</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="eyebrow">PIPELINE LAB</span><h1>Upload. Process. Done.</h1><p>Send a small JSON file and see its result.</p></header>
+    <form id="upload">
+      <label for="json">Your JSON</label>
+      <textarea id="json" spellcheck="false" rows="7" aria-describedby="hint">{"values": [10, 20, -5]}</textarea>
+      <p id="hint" class="hint">An array of 1–1,000 numbers. Maximum file size: 64 KiB.</p>
+      <p id="tries" class="hint" aria-live="polite">Checking remaining tries…</p><div class="actions"><label class="file-label" for="file">Choose a JSON file<input id="file" type="file" accept=".json,application/json"></label><button id="submit" type="submit">Process JSON <span aria-hidden="true">→</span></button></div>
+    </form>
+    <section class="result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+      <div class="result-heading"><h2 id="result-title">Result</h2><span id="status" class="badge">Ready</span></div>
+      <p id="message">Your result will appear here.</p>
+      <dl id="summary" hidden><div><dt>Count</dt><dd id="count"></dd></div><div><dt>Sum</dt><dd id="sum"></dd></div></dl>
+      <p id="job" class="job" hidden></p>
+      <button id="refresh" class="secondary" type="button" hidden>Check again</button>
+    </section>
+    <footer>S3 <span aria-hidden="true">→</span> SQS <span aria-hidden="true">→</span> Lambda <span aria-hidden="true">→</span> DynamoDB</footer>
+  </main>
+</body>
+</html>

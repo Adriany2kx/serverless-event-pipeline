@@ -15,6 +15,7 @@
   "include": [
     "src/**/*.ts",
     "infra/**/*.ts",
-    "test/**/*.ts"
+    "test/**/*.ts",
+    "frontend/**/*.ts"
   ]
 }

@@ -16,6 +16,14 @@ flowchart LR
   X --> C
 ```
 
+## Limited online demo
+
+The live demo is [available here](https://o1wpgyriq7.execute-api.eu-west-2.amazonaws.com/). The stack outputs `DemoUrl`: a simple public page for entering or choosing JSON and viewing the asynchronous result. Five uploads are shared across all visitors, enforced with an atomic conditional DynamoDB update. The counter does not expire or automatically reset. Failed or uncertain uploads still consume a try. JSON schema rejection also consumes a try; payloads above 64 KiB are blocked before the counter changes.
+
+An HTTP API serves the page and calls a separate demo Lambda. Its stage throttles requests to 2/second with a burst of 5 (AWS throttling is best effort). The demo role can upload only under `uploads/demo/`, read table items, and update only the `demo-quota` key. Public results are restricted to demo jobs and require possession of their unguessable 256-bit job ID. There is no login or list endpoint. Do not upload confidential information. The five-try cap limits uploads, not page/API reads or total AWS charges; disable/delete the demo API when the exercise ends. The original authenticated CLI pipeline does not consume demo tries.
+
+Frontend verification on 2026-10-12: 14/14 local tests, strict TypeScript, build and CDK synthesis passed. In the deployed browser, submitting the example produced Completed, count 3, sum 25; remaining tries changed from five to four. The live quota was deliberately not exhausted. The hard cap and concurrent admission were checked in local tests.
+
 ## Contract
 
 Upload UTF-8 JSON under `uploads/`, at most 65,536 bytes:
@@ -90,7 +98,7 @@ This moves all eligible DLQ messages; inspect first. Redrive requires SQS receiv
 
 Five alarms: recorded rejected jobs, caught attempt failures, uncaught Lambda errors/timeouts, visible DLQ messages, and source queue age >=300 seconds. Two log metric filters count newly stored rejections and failed deliveries. Logs retain seven days and omit file content and object identity except its hash. Alarms have no email/SNS actions; inspect them in CloudWatch or attach an approved notification destination. Default alarm metric periods are five minutes, so alerts are not immediate.
 
-S3 blocks public access and enforces TLS; both queues enforce TLS and use SQS-managed encryption. DynamoDB and S3 use managed encryption. Worker permissions are only GetObjectVersion on `uploads/*`, PutItem on this table, SQS consumer permissions on this queue, and log writes. CDK's separate S3 notification provider also has infrastructure configuration permissions; it is not the worker. S3 queue send permission is scoped to the exact bucket ARN. There are no application credentials, HTTP endpoint, public uploader, VPC or NAT gateway.
+S3 blocks public access and enforces TLS; both queues enforce TLS and use SQS-managed encryption. DynamoDB and S3 use managed encryption. Worker permissions are only GetObjectVersion on `uploads/*`, PutItem on this table, SQS consumer permissions on this queue, and log writes. CDK's separate S3 notification provider also has infrastructure configuration permissions; it is not the worker. S3 queue send permission is scoped to the exact bucket ARN. There are no application credentials, VPC or NAT gateway. The optional limited public demo has its own upload role and HTTP endpoint, described above.
 
 ## Cleanup
 
