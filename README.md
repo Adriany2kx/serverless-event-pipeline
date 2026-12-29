@@ -18,7 +18,7 @@ flowchart LR
 
 ## Limited online demo
 
-The live demo is [available here](https://o1wpgyriq7.execute-api.eu-west-2.amazonaws.com/). The stack outputs `DemoUrl`: a simple public page for entering or choosing JSON and viewing the asynchronous result. Five uploads are shared across all visitors, enforced with an atomic conditional DynamoDB update. The counter does not expire or automatically reset. Failed or uncertain uploads still consume a try. JSON schema rejection also consumes a try; payloads above 64 KiB are blocked before the counter changes.
+The hosted demo is currently offline. Deploying the stack outputs `DemoUrl`: a simple public page for entering or choosing JSON and viewing the asynchronous result. Five uploads are shared across all visitors, enforced with an atomic conditional DynamoDB update. The counter does not expire or automatically reset. Failed or uncertain uploads still consume a try. JSON schema rejection also consumes a try; payloads above 64 KiB are blocked before the counter changes.
 
 An HTTP API serves the page and calls a separate demo Lambda. Its stage throttles requests to 2/second with a burst of 5 (AWS throttling is best effort). The demo role can upload only under `uploads/demo/`, read table items, and update only the `demo-quota` key. Public results are restricted to demo jobs and require possession of their unguessable 256-bit job ID. There is no login or list endpoint. Do not upload confidential information. The five-try cap limits uploads, not page/API reads or total AWS charges; disable/delete the demo API when the exercise ends. The original authenticated CLI pipeline does not consume demo tries.
 
